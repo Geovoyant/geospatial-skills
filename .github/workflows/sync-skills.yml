@@ -1,0 +1,33 @@
+name: Sync published skill
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-57/5 * * * *'
+
+permissions:
+  contents: write
+
+concurrency: sync-published-skill
+
+jobs:
+  sync:
+    if: github.repository == 'Geovoyant/skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - name: Verify and publish the production skill
+        run: |
+          python3 .github/sync_skill.py
+          git add -- skills/use-geovoyant/SKILL.md
+          if git diff --cached --quiet; then
+            echo "Skill is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync use-geovoyant from geovoyant.com"
+          git push origin HEAD:main
