@@ -1,34 +1,31 @@
-# Geovoyant Geospatial Skills
+# Geospatial Skills
 
-Official [Agent Skills](https://agentskills.io) for [Geovoyant](https://geovoyant.com) — US parcel lookup, site profiling, hazards, travel times, property records, and site screening over hosted MCP and REST.
+These geospatial skills are provided by [GeoVoyant](https://geovoyant.com) to help AI agents evaluate US parcels, compare sites, and assess risk.
 
-## Install
+![Illustrated map of a river valley with highlighted land parcels between a city and wooded hills](assets/river-valley.webp)
+
+## Get started
+
+Choose one or more [Agent Skills](https://agentskills.io) with the skills CLI.
 
 ```bash
 npx skills add Geovoyant/geospatial-skills
 ```
 
-Or with the GitHub CLI:
+Start with [`use-geovoyant`](skills/use-geovoyant/SKILL.md) for authentication, tool discovery, and everyday lookups. If you already have a task in mind, install a specialist directly. Each works on its own.
 
 ```bash
-gh skill install Geovoyant/geospatial-skills use-geovoyant
+npx skills add Geovoyant/geospatial-skills --skill flood-risk
 ```
 
-Or directly via the [Agent Skills Discovery](https://geovoyant.com/.well-known/agent-skills/index.json) index:
+Give your agent two parcel IDs and try this question.
 
-```bash
-npx skills add geovoyant.com
-```
+> Compare these two parcels for flood risk. Which one can you confirm lies outside the mapped floodplain? Cite the map dates and flag any gaps in coverage.
 
-Install `use-geovoyant` for connection, authentication, tool discovery and everyday lookups. Pick a specialist for a specific decision. Each specialist works independently and includes the minimum connection instructions.
+## Choose a specialist
 
-To install only the solar workflow, run `npx skills add Geovoyant/geospatial-skills --skill solar-site-selection`.
-
-## Available Skills
-
-| Skill | Description |
+| Skill | What it helps you do |
 | --- | --- |
-| [`use-geovoyant`](skills/use-geovoyant/SKILL.md) | Look up US parcels, check coverage, profile sites, compare travel times, read permits, sales and other property records, and run parcel searches or site screening with Geovoyant's public REST API and hosted MCP server. |
 | [data-center-site-selection](skills/data-center-site-selection/SKILL.md) | Screen US land for a data center against power demand, acreage and access requirements. |
 | [solar-site-selection](skills/solar-site-selection/SKILL.md) | Evaluate land for a solar farm and check published feeder hosting capacity. |
 | [industrial-site-selection](skills/industrial-site-selection/SKILL.md) | Shortlist warehouse and industrial parcels by acreage, transport access and utility needs. |
@@ -38,15 +35,29 @@ To install only the solar workflow, run `npx skills add Geovoyant/geospatial-ski
 | [real-estate-underwriting](skills/real-estate-underwriting/SKILL.md) | Compare recorded property sales, parcel characteristics and lender evidence for an underwriting review. |
 | [market-expansion](skills/market-expansion/SKILL.md) | Compare trade areas using travel times, competing establishments and demographic coverage. |
 
-## Connecting Your Agent
+## Connect your agent
 
-- **Agent authentication overview:** [geovoyant.com/agent-auth](https://geovoyant.com/agent-auth)
-- **Hosted MCP (Streamable HTTP):** `https://mcp.geovoyant.com/mcp`
+Use the [hosted MCP server](https://mcp.geovoyant.com/mcp) or the [REST API](https://api.geovoyant.com/v1/openapi.json). Follow the [authentication guide](https://geovoyant.com/agent-auth) to connect. Check the cost and get approval before running a paid operation.
+
+<details>
+<summary>Other installation options and developer resources</summary>
+
+Install the core skill with the GitHub CLI or use the [Agent Skills discovery index](https://geovoyant.com/.well-known/agent-skills/index.json).
+
+```bash
+gh skill install Geovoyant/geospatial-skills use-geovoyant
+```
+
+```bash
+npx skills add geovoyant.com
+```
+
 - **Autonomous agent sign-up (`auth.md`):** `https://mcp.geovoyant.com/auth.md` (self-register anonymously for free lookups, then send a human one claim link to upgrade)
 - **OAuth 2.1 Protected Resource Metadata:** `https://mcp.geovoyant.com/.well-known/oauth-protected-resource/mcp`
 - **MCP Server Card (SEP-2127):** `https://mcp.geovoyant.com/mcp/server-card` (`com.geovoyant/mcp`)
-- **REST OpenAPI contract:** `https://api.geovoyant.com/v1/openapi.json`
 - **Developer documentation:** [docs.geovoyant.com/mcp](https://docs.geovoyant.com/mcp)
+
+</details>
 
 ## Check the skills
 
