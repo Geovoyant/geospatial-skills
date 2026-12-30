@@ -5,13 +5,13 @@ Official [Agent Skills](https://agentskills.io) for [Geovoyant](https://geovoyan
 ## Install
 
 ```bash
-npx skills add Geovoyant/skills
+npx skills add Geovoyant/geospatial-skills
 ```
 
 Or with the GitHub CLI:
 
 ```bash
-gh skill install Geovoyant/skills use-geovoyant
+gh skill install Geovoyant/geospatial-skills use-geovoyant
 ```
 
 Or directly via the [Agent Skills Discovery](https://geovoyant.com/.well-known/agent-skills/index.json) index:
@@ -22,7 +22,7 @@ npx skills add geovoyant.com
 
 Install `use-geovoyant` for connection, authentication, tool discovery and everyday lookups. Pick a specialist for a specific decision. Each specialist works independently and includes the minimum connection instructions.
 
-To install only the solar workflow, run `npx skills add Geovoyant/skills --skill solar-site-selection`.
+To install only the solar workflow, run `npx skills add Geovoyant/geospatial-skills --skill solar-site-selection`.
 
 ## Available Skills
 
@@ -49,6 +49,8 @@ To install only the solar workflow, run `npx skills add Geovoyant/skills --skill
 - **Developer documentation:** [docs.geovoyant.com/mcp](https://docs.geovoyant.com/mcp)
 
 ## Check the skills
+
+Edit the skill documents here. The website, Assistant and MCP use a reviewed snapshot of this repository. Changes reach those surfaces with the next application release that imports them.
 
 Run `node --test evals/skills.test.mjs` to check discovery metadata, operation order and required cautions. The Geovoyant app separately tests live tool selection against synthetic observations.
 
