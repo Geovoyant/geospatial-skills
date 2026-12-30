@@ -9,6 +9,8 @@ Connect to `https://mcp.geovoyant.com/mcp` with OAuth 2.1 (or self-register anon
 
 Call listed tools directly. For other tools, pass the exact name as `q` to `search_tools` to check the input schema, mode and billing. Pass the name as `tool` and its input as `arguments` to `read_tool` for reads or `write_tool` for authorized changes, including starting and cancelling jobs. When a tool requests confirmation, show the user the action and cost. Retry with the confirmation token only after approval.
 
+Lengths, areas and distances are metric, in both requests and answers. Pass `units=imperial` to send and receive acres, square feet, feet and miles. Read the unit from `meta.units`, or from `unit` beside a value, and state it in the answer.
+
 Check `get_usage` (`GET /v1/me`) before paid work. Obtain permission before spending credits or starting a job. Preserve source attribution, observation dates and coverage limits in the answer.
 
 ## Identify a parcel
