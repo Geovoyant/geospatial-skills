@@ -1,6 +1,6 @@
 # Geospatial Skills
 
-These geospatial skills are provided by [GeoVoyant](https://geovoyant.com) to help AI agents evaluate US parcels, compare sites, and assess risk.
+These geospatial skills are provided by [Geovoyant](https://geovoyant.com) to help AI agents evaluate US parcels, compare sites, and assess risk.
 
 ![Illustrated map of a river valley with highlighted land parcels between a city and wooded hills](assets/river-valley.webp)
 
