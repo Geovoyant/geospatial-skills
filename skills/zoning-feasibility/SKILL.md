@@ -17,7 +17,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 ## Workflow
 
 1. `get_parcel` — Request the `zoning` part. Record each base district and overlay with its share, publisher link and date. Two or more base districts mean split zoning, and each part follows its own rules.
-2. `lookup_height_limits` — Free. Covers Honolulu, Portland, San Francisco and Seattle; elsewhere, take height from the district rules. Read `coverage` first. `stated` gives a number, `set_by_other_rule` and `base_zone_governs` point elsewhere, and `not_stated` leaves height open. Taller limits under `ways_to_build_more` carry conditions.
+2. `lookup_height_limits` — Free. Covers Honolulu, Portland, San Francisco and Seattle; elsewhere, take height from the district rules. Read `coverage` first. Pass `parcel_id` to get each limit with its share of the lot. `stated` gives a number, `no_maximum` means the rule sets none, `may_apply` and `code_only` need the code read, `set_by_other_rule` and `base_zone_governs` point elsewhere, and `not_stated` leaves height open. Taller limits under `ways_to_build_more` carry conditions.
 3. `lookup_dataset_layers` — Free. Check `special-use-districts`, `historic-districts`, `historic-landmarks` and `local-flood-zones` at the parcel. These are municipal layers with limited coverage.
 4. `profile_location` — Paid. Send the parcel `geometry` with `zoning_district_rules` and `mapped_zoning`, and the `buildability` bundle when slope, flood or conservation easements could shrink the envelope.
 5. `lookup_flood_wetland` — Free. Take the constrained share from the parcel result.

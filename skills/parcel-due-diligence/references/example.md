@@ -18,13 +18,13 @@ Both area figures stay in the report. The survey decides which one is right, and
 
 ```text
 Subject:      example-parcel-e; parcel number confirmed by the user
-Coverage:     5 of 7 topics; title and contamination not checked
+Coverage:     area, zoning, permits and flood checked; the rest not checked
 Sources:      county assessor, 2025 roll, retrieved 2026-01-10
               city zoning, 2025-08-19, retrieved 2026-01-10
               city permits, version unspecified, retrieved 2026-01-10
               FEMA NFHL, published 2024-10-03, retrieved 2026-01-10
 Assumptions:  ours: flag area differences above 5%
 Checks:       passed: match, zoning district, flood; failed: area agreement
-              not checked: title, contamination, legal access
+              not checked: title, access, utilities, contamination, soils
 Request IDs:  req_example_6, req_example_7, req_example_8
 ```

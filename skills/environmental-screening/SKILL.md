@@ -30,8 +30,11 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 | `ust_releases_within_1km` | EPA UST Finder, a 2018–2021 national snapshot | 0.5 mile (0.8 km) for leaking tanks |
 | `brownfield_sites_within_2km` | EPA ACRES, federally funded sites only | 0.5 mile for registered cleanup sites |
 | `tri_facilities_within_2km` | Facilities that report toxic releases | No set distance |
+| `rmp_facilities_within_5km` | Sites that store hazardous chemicals | No set distance |
+| `echo_noncompliance_within_2km` | Facilities with serious violations on record | No set distance |
+| `orphaned_wells_within_5km` | Wells plugged with federal funds only | No set distance |
 
-- These radii are wider than the Phase I distances. Do not present a count as a Phase I result.
+- These radii are wider than the Phase I distances. The counts cannot be narrowed to those distances, so do not present one as a Phase I result.
 - A count of zero covers that database only. State programs hold many tank and cleanup records that federal files lack.
 - Direction matters. A release uphill or up-gradient is a greater concern than a closer one downhill. This data does not give groundwater flow.
 - A wetland on the inventory is not a jurisdictional finding, and an unmapped one can still be regulated.
@@ -42,7 +45,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 | Finding | Next step |
 | --- | --- |
-| Commercial purchase, or any record within Phase I distances | Phase I ESA under ASTM E1527-21 |
+| Commercial purchase, or any count above zero | Phase I ESA under ASTM E1527-21 |
 | Known release or suspect past use on the site | Ask the environmental professional about Phase II sampling |
 | Mapped wetland or stream in the work area | Field delineation; ask the Army Corps about jurisdiction |
 | Critical habitat or protected land | USFWS or land manager consultation |

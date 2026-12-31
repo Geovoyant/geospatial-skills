@@ -23,7 +23,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 | Layer | Program | Check next |
 | --- | --- | --- |
-| `hud-qct-2026`, `hud-dda-2026` | LIHTC basis boost of up to 30% | List year against the allocation or bond date |
+| `hud-qct-2026`, `hud-dda-2026` | LIHTC basis boost of up to 30% | List year against the allocation or bond date. For 9% credits, a state agency can [grant the boost elsewhere](https://www.law.cornell.edu/uscode/text/26/42), so "no" is not final |
 | `nmtc-low-income-communities` | New Markets Tax Credit | An allocation from a community development entity |
 | `energy-community-coal-closures`, `energy-community-statistical-areas` | Energy credit bonus | Base credit first; statistical areas also have an unemployment test |
 | `hubzones` | SBA HUBZone contracting | Office location and employee residence |
@@ -32,7 +32,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Match the list to the date
 
-- **Opportunity Zones.** The tool covers the [2027 designations](https://www.irs.gov/pub/irs-drop/n-26-67.pdf), in effect from January 1, 2027 through December 31, 2036. It does not report the 2018 zones, so a "no" says nothing about an earlier investment.
+- **Opportunity Zones.** The tool covers the [2027 designations](https://www.irs.gov/pub/irs-drop/n-26-67.pdf), in effect from January 1, 2027 through December 31, 2036. It does not report the 2018 zones, which [stay in effect through December 31, 2028](https://www.irs.gov/pub/irs-drop/n-26-40.pdf) outside Puerto Rico. A "no" says nothing about them, so check the 2018 list for investments made under it.
 - **QCT and DDA.** The layers hold HUD's 2026 lists. HUD's [2027 lists](https://public-inspection.federalregister.gov/2026-20390.pdf) apply to credit allocated after December 31, 2026, and to bond deals where the bonds are issued and the building is placed in service after that date. A complete application filed before a new list takes effect can keep the earlier status for 730 days. For a date the 2026 lists do not cover, the answer is "not checked" until the user confirms it on [HUD's page](https://www.huduser.gov/portal/datasets/qct.html).
 - **Energy communities.** Annual updates change the statistical areas. Record the list's date. Brownfield sites are a third category that these layers do not check. Wind and solar facilities placed in service after 2027 get no [45Y](https://www.law.cornell.edu/uscode/text/26/45Y) or [48E](https://www.law.cornell.edu/uscode/text/26/48E) credit unless construction began by July 4, 2026.
 - **Any layer.** Quote the publication date returned. If none is returned, write "version unspecified".

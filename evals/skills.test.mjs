@@ -11,8 +11,12 @@ const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 // The tools each workflow uses, in order, then the cautions it must keep.
 const specialists = {
   'data-center-site-selection': [
-    ['screen_sites', 'get_large_load_context', 'query_hosting_capacity', 'profile_location', 'lookup_flood_wetland'],
+    ['screen_sites', 'lookup_flood_wetland', 'query_hosting_capacity', 'profile_location', 'get_large_load_context'],
     ['Deliverability', 'No Geovoyant tool takes the load as an input', 'capacity unconfirmed'],
+  ],
+  'residential-site-selection': [
+    ['screen_sites', 'get_parcel', 'lookup_flood_wetland', 'profile_location', 'analyze_reachability', 'get_demographics_report'],
+    ['Without a cited rule, give no unit count', 'fair housing law applies'],
   ],
   'solar-site-selection': [
     ['screen_sites', 'lookup_dataset_layers', 'query_hosting_capacity', 'profile_location'],
@@ -31,15 +35,15 @@ const specialists = {
     ['unknown is not safer', 'spatial_scope', 'counts shared ground twice'],
   ],
   'grid-infrastructure': [
-    ['query_hosting_capacity', 'get_large_load_context', 'profile_location', 'get_grid_flows'],
+    ['query_hosting_capacity', 'profile_location', 'get_large_load_context', 'get_grid_flows'],
     ['firm capacity', 'None of them is 0 MW', 'not the requested MW'],
   ],
   'real-estate-underwriting': [
     ['get_parcel', 'find_sales', 'find_lenders'],
-    ['before looking at their prices', 'It is not an appraisal'],
+    ['meta.without_coordinates', 'before looking at their prices', 'It is not an appraisal'],
   ],
   'market-expansion': [
-    ['compute_isochrones', 'analyze_reachability', 'find_establishments', 'get_demographics_report'],
+    ['find_establishments', 'compute_isochrones', 'analyze_reachability', 'get_demographics_report'],
     ['same Census period', 'An empty list is not an open market'],
   ],
   'parcel-search': [
@@ -52,7 +56,7 @@ const specialists = {
   ],
   'incentive-screening': [
     ['lookup_parcels', 'lookup_opportunity_zone', 'lookup_dataset_layers'],
-    ['means **ineligible**', 'It does not report the 2018 zones'],
+    ['means **ineligible**', 'It does not report the 2018 zones', 'December 31, 2028'],
   ],
   'environmental-screening': [
     ['lookup_parcels', 'lookup_flood_wetland', 'profile_location', 'get_parcel_permits'],
@@ -60,7 +64,7 @@ const specialists = {
   ],
   'hazard-screening': [
     ['lookup_flood_wetland', 'lookup_dataset_layers', 'profile_location'],
-    ['do not add them into one score', 'history, not probability'],
+    ['do not add them into one score', 'history, not probability', '"none mapped", never as "not present"'],
   ],
 };
 
@@ -97,6 +101,16 @@ test('every API name in a skill exists in the public catalog', () => {
   const unknown = skillFiles().flatMap(({ path, text }) =>
     identifiers(text).filter(name => !known.has(name)).map(name => `${path}: ${name}`));
   assert.deepEqual(unknown, []);
+});
+
+test('every screening skill names the criteria keys the contract omits', () => {
+  for (const { path, text } of skillFiles()) {
+    if (!/^\d+\. `screen_sites`/m.test(text)) continue;
+    const line = text.split('\n').find(row => row.startsWith('The contract does not list the `criteria` keys.'));
+    assert.ok(line, path);
+    const keys = identifiers(line).filter(name => name !== 'max_sfha_pct');
+    assert.ok(keys.length > 3 && keys.every(key => catalog.criteria.includes(key)), path);
+  }
 });
 
 test('use-geovoyant explains discovery, usage and approval', () => {

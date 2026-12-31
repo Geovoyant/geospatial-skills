@@ -31,6 +31,7 @@ Each specialist is a step-by-step procedure. It confirms the request, starts wit
 | Skill | What it helps you do |
 | --- | --- |
 | [parcel-search](skills/parcel-search/SKILL.md) | Find parcels by size, use, zoning or flood limits inside a boundary or a walk, bike or drive time. |
+| [residential-site-selection](skills/residential-site-selection/SKILL.md) | Find land for homes or apartments and estimate how many units could fit. |
 | [data-center-site-selection](skills/data-center-site-selection/SKILL.md) | Screen land for a data center, then get the utility questions that decide the site. |
 | [solar-site-selection](skills/solar-site-selection/SKILL.md) | Turn gross acreage into usable acreage and a MW range, and check grid access. |
 | [industrial-site-selection](skills/industrial-site-selection/SKILL.md) | Shortlist warehouse and manufacturing parcels by fit, zoning and access. |

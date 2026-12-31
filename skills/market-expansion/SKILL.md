@@ -18,9 +18,9 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Workflow
 
-1. `compute_isochrones` — Paid. Use the same `travel_mode` and `durations_s` for each location. Check `method`: `road_network` follows roads, while `radial_estimate` is a circle and must not be ranked against road-based areas.
-2. `analyze_reachability` — Paid. Use `mode=nearest` or `mode=matrix` for time to named destinations. `mode=counts` counts places within a straight-line radius, so describe it that way.
-3. `find_establishments` — Free. Bank branches, hospitals and dialysis centers are loaded today. Other values of `kind` can return an empty list because nothing is loaded. Read `meta.source_coverage` and `missing` before using a count. Search records without coordinates by `state`.
+1. `find_establishments` — Free. Bank branches, hospitals and dialysis centers are loaded today. Other values of `kind` can return an empty list because nothing is loaded. Read `meta.source_coverage` and `missing` before using a count. Search records without coordinates by `state`.
+2. `compute_isochrones` — Paid. Use the same `travel_mode` and `durations_s` for each location. Check `method`: `road_network` follows roads, while `radial_estimate` is a circle and must not be ranked against road-based areas.
+3. `analyze_reachability` — Paid. Use `mode=nearest` or `mode=matrix` for time to named destinations. `mode=counts` counts places within a straight-line radius, so describe it that way.
 4. `get_demographics_report` — Paid. Request only the sections that decide the question. Read `measured_scope` and `label`, which name the tract or county actually measured, whatever radius was sent.
 
 ## Compare fairly

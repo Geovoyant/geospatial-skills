@@ -17,9 +17,9 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Workflow
 
-1. `query_hosting_capacity` — Free. Set `direction` to `load` or `generation`. No utility map is loaded yet, so read `meta.coverage_status` first. When it is `not_covered` or `withheld`, pass on `utility_followup_question` and move on.
-2. `get_large_load_context` — Paid; for loads only. It takes `lat` and `lon`, not the requested MW. Record the grid region, queue `status` with edition date, and pauses with their status and dates.
-3. `profile_location` — Paid. Use the `power` bundle for the nearest substation and lines, voltage, utility, rates, queue and outage history. Also request `nearest_transmission_line_inferred` as an attribute.
+1. `query_hosting_capacity` — Free (REST `GET /v1/grid/hosting-capacity/nearby`). Set `direction` to `load` or `generation`. No utility map is loaded yet, so read `meta.coverage_status` first. When it is `not_covered` or `withheld`, pass on `utility_followup_question` and move on.
+2. `profile_location` — Paid. Use the `power` bundle for the nearest substation and lines, voltage, utility, rates, queue and outage history. For a load, read `data_center_pause_status` and `large_load_queue_mw_region`. Also request `nearest_transmission_line_inferred` as an attribute.
+3. `get_large_load_context` — Paid, for loads only (REST `POST /v1/grid/large-loads/context`). Call it when step 2 reports a pause or the user needs the queue's dates and sources. It takes `lat` and `lon`, not the requested MW. Record the grid region, queue `status` with edition date, and pauses with their status and dates.
 4. `get_grid_flows` — Free. Use it for regional questions only, with one operator `code` and one UTC hour. Positive `total_interchange_mw` means net exports.
 
 Use `get_plant_operations` when the question concerns generation near the site, and `estimate_site_energy` for a comparable building's annual use.

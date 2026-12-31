@@ -18,15 +18,15 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 ## Workflow
 
 1. `get_parcel` — Verify the subject's use, land area, `building_area`, `unit_count` and `year_built`. Record what is missing; a missing building area rules out price per square foot.
-2. `find_sales` — Search a `bbox` around the subject with `from`, `to` and `arms_length_only=true`. There is no filter for use or size, so fetch each candidate with `get_parcel` and match them yourself. Follow every page.
+2. `find_sales` — Search a `bbox` around the subject with `from`, `to` and `arms_length_only=true`. Follow every page. Read `meta.source_coverage` for the dates held and `meta.without_coordinates` for sales the box could not place, and report both. There is no filter for use or size, so narrow by `property_class` first, then fetch the rest with `get_parcel`. List a sale without a `parcel_id` as unverified.
 3. `find_lenders` — When debt matters, search by bank home `state`. Read `cre_to_capital_pct`, `construction_to_capital_pct` and `report_date`.
 
 `find_multifamily_loans` on Pro lists HUD-insured loans. `find_affordable_housing` shows subsidized properties whose rents are restricted.
 
 ## Choose comparables
 
-1. Start with closed sales in the last 12 months, the same use, and a similar size. Label the size range you chose; half to double the subject's area is a reasonable start.
-2. If fewer than three remain, widen one rule at a time: time, then distance, then size. Record each change. An older sale of a truly similar property can beat a recent poor match.
+1. Start with sales closed in the 12 months before the valuation date, the same use, and a similar size. Label the size range you chose; half to double the subject's area is a reasonable start.
+2. If fewer than three remain, widen one rule at a time: time, then distance, then size. Record each change. Cook County sales go back 24 months from the newest record and Connecticut 36, so time cannot widen past that. An older sale of a truly similar property can beat a recent poor match.
 3. Remove, and list, sales with:
    - `price_status` other than `disclosed`
    - `partial_interest` or `portfolio_sale` true

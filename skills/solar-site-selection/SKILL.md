@@ -18,10 +18,12 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Workflow
 
-1. `screen_sites` — Use `project_type=solar_bess` with `count_only=true` first; it is free. Defaults require 55 upland acres, at most 15% floodplain and 15% wetland, mean slope up to 10%, and a 69 kV or higher substation within 10 km. They also exclude V zones, protected areas and landlocked parcels. Set `min_solar_mwac` from the user's target. An override keeps a preference a preference; add `hard: true` to make it exclude parcels. Get approval for the ranked run, which is paid and may need Pro. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
+1. `screen_sites` — Use `project_type=solar_bess` with `count_only=true` first; it is free. Defaults require 55 upland acres, at most 15% floodplain and 15% wetland, mean slope up to 10%, and a 69 kV or higher substation within 10 km (6.2 miles). They also exclude V zones, protected areas and landlocked parcels. Set `min_solar_mwac` from the user's target. An override keeps a preference a preference; add `hard: true` to make it exclude parcels. Get approval for the ranked run, which is paid and may need Pro. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
 2. `lookup_dataset_layers` — Free. Check `solar-siting-rules` at each finalist for published setback, acreage or permit rules, and `energy-community-coal-closures` with `energy-community-statistical-areas` when tax credits matter.
-3. `query_hosting_capacity` — Free. Set `direction=generation`; the default is load. Record the feeder, MW, edition date and distance. No utility map is loaded yet, so expect `not_covered` or `withheld` and pass on `utility_followup_question`.
+3. `query_hosting_capacity` — Free (REST `GET /v1/grid/hosting-capacity/nearby`). Set `direction=generation`; the default is load. Record the feeder, MW, edition date and distance. No utility map is loaded yet, so expect `not_covered` or `withheld` and pass on `utility_followup_question`.
 4. `profile_location` — Paid. Send the parcel `geometry` with the `solar_siting` bundle for slope, sunlight, constraints, lines and queue. Request `ssurgo_soils` as an attribute when farmland class matters.
+
+The contract does not list the `criteria` keys. The ones used here, with `units=imperial`, are `min_upland_area` and `min_largest_upland_area` (acres), `min_solar_mwac`, `max_sfha_pct`, `max_wetland_pct`, `max_mean_slope_pct`, `max_substation_distance` (miles), `min_substation_kv` and `exclude_landlocked`. An entry looks like `"max_sfha_pct": {"value": 5, "hard": true}`. An unknown key returns an error. A parcel with no value for a key is kept, even when the key is hard, so read `missing` before calling it a pass.
 
 A count or screen must stay within both 25 km² and 5,000 candidate parcels. For more, split the area or, with approval, use `start_job` with `kind=site_screen`, which needs an organization and allows up to 2,500 km² and 250,000 parcels.
 
@@ -35,7 +37,7 @@ A count or screen must stay within both 25 km² and 5,000 candidate parcels. For
 ## Read the results
 
 - Use `parcel_slope_p90_pct` with the mean. A low mean can hide a steep corner.
-- Sunlight above 4.5 kWh/m²/day favors utility-scale projects. Shading is not included.
+- Compare sunlight between sites as yield. It does not rule a site out, and shading is not included.
 - Distance to a line or substation says nothing about available capacity. Queue MW are requests, and most are never built.
 - Local rules can be missing or replaced. Read the ordinance before relying on one.
 - Tax credits: wind and solar facilities placed in service after 2027 get no [45Y](https://www.law.cornell.edu/uscode/text/26/45Y) or [48E](https://www.law.cornell.edu/uscode/text/26/48E) credit unless construction began by July 4, 2026. Settle the base credit with tax counsel before counting an energy community bonus. Storage has different terms.
@@ -48,7 +50,7 @@ A count or screen must stay within both 25 km² and 5,000 candidate parcels. For
 
 ## Result
 
-One row per site: gross acres, usable acres and how they were found, MWac range, 90th-percentile slope, sunlight, nearest line and substation with kV, published headroom, local rule, gaps. Close with the next interconnection step, normally a pre-application report from the serving utility.
+One row per site: gross acres, usable acres and how they were found, MWac range, 90th-percentile slope, sunlight, nearest line and substation with kV, published headroom, local rule, gaps. Close with the next interconnection step: a pre-application report from the utility for a distribution-level project, or the transmission provider's next cluster study window for a larger one.
 
 ## Final check
 
