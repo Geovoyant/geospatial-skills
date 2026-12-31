@@ -37,6 +37,7 @@ These records cover few places. Read `meta.source_coverage` before reporting an 
 - On any plan, use `find_lenders` (`POST /v1/lenders/search`), `find_affordable_housing` (`POST /v1/affordable-housing/search`) or `find_establishments` (`POST /v1/establishments/search`).
 - Use `get_site_report` (`POST /v1/reports/site`) or `get_demographics_report` (`POST /v1/reports/demographics`) at 20 credits each. A demographics answer states the tract or county it measured, never the requested radius.
 - Use `get_parcel_aerial_image` (`GET /v1/parcels/media/aerial`) for an overhead photo in the contiguous United States. Show the publisher's credit.
+- Use `get_street_imagery` (`POST /v1/street-imagery`) for a verified exterior photo of one building. An original costs 10 credits and a reconstruction 100; repeats cost a tenth and misses are free. Send `mode=real` when the user needs evidence of what was there. Show the returned credit linked to the original photo, and label reconstructed views.
 
 ## Search and export
 

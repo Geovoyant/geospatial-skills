@@ -1,20 +1,80 @@
 ---
 name: data-center-site-selection
-description: Screen US land for a data center against power demand, acreage and access requirements.
+description: Screens US land for a data center on buildable acreage, grid proximity, large-load policy, water, fiber and hazards, and lists the utility questions that decide the site. Use when choosing, ranking or rejecting data center parcels for a given load in MW.
 ---
 
 # Data center site selection
 
-Confirm load in MW, acreage and geography. Screen land first, compare power and access on the shortlist, then flag unverified utility capacity. Proximity alone does not establish deliverability.
+Power decides most sites and public data cannot confirm it. Use this procedure to remove land that cannot work, then hand the utility a short, specific list. A nearby substation is a reason to call the utility. Deliverability comes from its load study.
 
-Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth. Use `tools/list` for available operations. For an unlisted read, pass its exact name as `q` to `search_tools`, check the schema and cost, then use `read_tool` with `tool` and `arguments`. For REST, follow the [OpenAPI contract](https://api.geovoyant.com/v1/openapi.json). Obtain approval before spending credits. Report unavailable operations and missing data explicitly.
+Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `tools/list`. For a tool that is not listed, pass its exact name as `q` to `search_tools`, read its inputs, plan and cost, then run it through `read_tool` with `tool` and `arguments`. For REST, follow the [OpenAPI contract](https://api.geovoyant.com/v1/openapi.json), where `x-tool` gives the tool name for most operations. Pass `units=imperial` for acres, feet and miles; the default is metric. Get approval before any call that spends credits or starts a job. Send requests one at a time. On `429` or `503`, wait for `Retry-After`, or 5 seconds without one, and stop after three tries.
+
+## Confirm first
+
+| Ask | If the user has no answer |
+| --- | --- |
+| Load in MW, first energization date and full build-out | Stop; without a load the ranking has no meaning |
+| Search area | Stop; a screen needs a boundary |
+| Contiguous buildable acres | Use the screen's 25-acre upland minimum and label it an assumption |
+| Cooling approach and water limits | Report water stress without excluding on it |
+| Phasing, on-site generation, fiber route needs | Record as open |
+
+No Geovoyant tool takes the load as an input. Compare it with the evidence yourself.
 
 ## Workflow
 
-1. `screen_sites` — Set a search boundary, minimum acres and target load. Preview counts before ranking a small set of candidate parcels.
-2. `get_large_load_context` — Use each shortlisted location and the requested load to check nearby grid infrastructure and published large-load constraints.
-3. `profile_location` — Check the same sites for access and hazard constraints. Mark missing layers explicitly.
+1. `screen_sites` — Use `project_type=data_center` with `count_only=true`, which is free, and read `total`, `eliminated_summary`, `missing_criteria` and `quoted_credits`. Defaults require 25 upland acres, at most 5% floodplain and 10% wetland, mean slope up to 5%, and a substation of at least 115 kV within 8 km. Override what the user specified. Get approval, then run it with a small `limit`. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
+2. `get_large_load_context` — Paid. Send each finalist's `lat` and `lon`, one call per site. Record the grid region, the queue `status`, its edition date, and any moratorium, zoning restriction or tariff change nearby with its status and effective date.
+3. `query_hosting_capacity` — Free. Keep the default `direction=load`. No utility map may be loaded for the area; then the answer is `not_covered`. Pass on the returned `utility_followup_question`.
+4. `profile_location` — Paid. Send finalist `geometry` with the `data_center_siting` bundle, adding `utilities` when water or sewer is decisive.
+5. `lookup_flood_wetland` — Free. Confirm the parcel-wide shares and map dates for each finalist.
+
+A synchronous screen covers up to 25 km² or 5,000 candidate parcels. For more, split the area or, with approval, use `start_job` with `kind=site_screen`, which needs an organization.
+
+## Apply the gates in order
+
+1. **Land.** Upland acreage in one piece. Use `min_largest_upland_area`, because total upland can be split by a stream.
+2. **Policy.** An enacted moratorium or zoning restriction that covers the parcel removes it, unless the user wants to track its expiry. A proposed one is a risk to state.
+3. **Power.** Record substation distance and voltage, transmission distance and voltage, utility, grid region and queue. Mark every site "capacity unconfirmed" until the utility answers in writing.
+4. **Hazards, water and air.** Report flood, seismic, wildfire, water stress and air-quality nonattainment. Nonattainment affects permits for backup generators.
+5. **Fiber.** The screen lists fiber distance as missing where no route data exists. Leave it unknown and ask the carriers.
+
+- Scores rank parcels within one screen. They are not comparable between screens and are not a probability of success. Read `completeness_pct` with every score.
+- `queue_active_mw_county` counts generation and storage requests, not data center loads.
+- Boundaries of published pauses can be approximate. Confirm with the ordinance.
+
+## Stop and say so
+
+- Every finalist depends on unconfirmed power: say so in the first sentence and lead with the utility questions.
+- No parcel passes: show which criterion removed the most parcels and what relaxing it would add. Let the user choose.
 
 ## Result
 
-Return one row per parcel with acreage, grid evidence, access, exclusions and the utility question still open. A nearby substation is insufficient to promise a connection. Cite sources, observation dates, units and coverage limits.
+One row per parcel: ID, upland acres and largest contiguous piece, substation and line with distance and kV, large-load status, policy status, hazards, missing checks. Then give the utility, for each parcel, these questions:
+
+- Can you serve the requested MW by the requested date, and from which substation?
+- Which upgrades are needed, who pays, and what is the study timeline and deposit?
+- What large-load tariff, minimum take or curtailment terms apply?
+
+A [worked example](references/example.md) shows a finished shortlist.
+
+## Final check
+
+Check the answer against results you already have. This needs no extra calls.
+
+1. **Subject.** Every parcel or area is the one the user confirmed. When there are several, each got the same checks.
+2. **Completeness.** Units come from `meta.units`. Every page was followed, or the answer says "N of M" and is labelled partial.
+3. **Sources.** Each source has its edition or observation date, retrieval date and attribution as returned. When no edition is returned, write "version unspecified".
+4. **Assumptions.** The user's thresholds are listed apart from the defaults you chose.
+5. **Status.** Each check is marked passed, failed or not checked. If a check that decides the answer failed or was not run, narrow the conclusion to what the evidence shows.
+
+End the answer with these lines:
+
+```text
+Subject:      parcel IDs or area, and how each was confirmed
+Coverage:     what was checked, what was not, N of M
+Sources:      name, edition or observation date, retrieved date
+Assumptions:  yours / the user's
+Checks:       passed / failed / not checked
+Request IDs:  meta.request_id, or the X-Request-Id header over REST
+```

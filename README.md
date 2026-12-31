@@ -24,16 +24,35 @@ Give your agent two parcel IDs and try this question.
 
 ## Choose a specialist
 
+Each specialist is a step-by-step procedure. It confirms the request, starts with free checks, asks before spending credits, and ends with the sources, assumptions and gaps behind the answer.
+
+### Find and rank sites
+
 | Skill | What it helps you do |
 | --- | --- |
-| [data-center-site-selection](skills/data-center-site-selection/SKILL.md) | Screen US land for a data center against power demand, acreage and access requirements. |
-| [solar-site-selection](skills/solar-site-selection/SKILL.md) | Evaluate land for a solar farm and check published feeder hosting capacity. |
-| [industrial-site-selection](skills/industrial-site-selection/SKILL.md) | Shortlist warehouse and industrial parcels by acreage, transport access and utility needs. |
-| [parcel-due-diligence](skills/parcel-due-diligence/SKILL.md) | Investigate a US parcel, its permit history, recorded use and site constraints. |
-| [flood-risk](skills/flood-risk/SKILL.md) | Check mapped flood risk, coverage gaps and wetland indicators for a site or parcel. |
-| [grid-infrastructure](skills/grid-infrastructure/SKILL.md) | Compare grid connections, published hosting capacity and regional power flows for a proposed site. |
-| [real-estate-underwriting](skills/real-estate-underwriting/SKILL.md) | Compare recorded property sales, parcel characteristics and lender evidence for an underwriting review. |
-| [market-expansion](skills/market-expansion/SKILL.md) | Compare trade areas using travel times, competing establishments and demographic coverage. |
+| [parcel-search](skills/parcel-search/SKILL.md) | Find parcels by size, use, zoning or flood limits inside a boundary or a walk, bike or drive time. |
+| [data-center-site-selection](skills/data-center-site-selection/SKILL.md) | Screen land for a data center, then get the utility questions that decide the site. |
+| [solar-site-selection](skills/solar-site-selection/SKILL.md) | Turn gross acreage into usable acreage and a MW range, and check grid access. |
+| [industrial-site-selection](skills/industrial-site-selection/SKILL.md) | Shortlist warehouse and manufacturing parcels by fit, zoning and access. |
+| [market-expansion](skills/market-expansion/SKILL.md) | Compare trade areas using travel times, demographics and the competitors that are covered. |
+
+### Investigate a property
+
+| Skill | What it helps you do |
+| --- | --- |
+| [parcel-due-diligence](skills/parcel-due-diligence/SKILL.md) | Review one parcel across land records, zoning, permits and constraints before an offer. |
+| [zoning-feasibility](skills/zoning-feasibility/SKILL.md) | Test a building program against mapped zoning, height limits and site constraints. |
+| [real-estate-underwriting](skills/real-estate-underwriting/SKILL.md) | Build a comparable-sales file with the rules and exclusions shown. |
+| [incentive-screening](skills/incentive-screening/SKILL.md) | Check federal place-based programs and match each list to the project's dates. |
+
+### Assess risk and infrastructure
+
+| Skill | What it helps you do |
+| --- | --- |
+| [flood-risk](skills/flood-risk/SKILL.md) | Check FEMA flood zones and wetlands, with unmapped areas kept separate from clear ones. |
+| [hazard-screening](skills/hazard-screening/SKILL.md) | Compare sites across flood, wildfire, earthquake, storm and other natural hazards. |
+| [environmental-screening](skills/environmental-screening/SKILL.md) | Scope a Phase I assessment from mapped contamination, wetland and habitat records. |
+| [grid-infrastructure](skills/grid-infrastructure/SKILL.md) | Sort nearby assets, published capacity and utility-confirmed limits for a load or generator. |
 
 ## Connect your agent
 
@@ -63,7 +82,7 @@ npx skills add geovoyant.com
 
 Edit the skill documents here. The website, Assistant and MCP use a reviewed snapshot of this repository. Changes reach those surfaces with the next application release that imports them.
 
-Run `node --test evals/skills.test.mjs` to check discovery metadata, operation order and required cautions. The Geovoyant app separately tests live tool selection against synthetic observations.
+Run `node --test evals/skills.test.mjs` to check discovery metadata, operation order, required cautions and API names. After an API change, run `node evals/refresh-catalog.mjs` with a `GEOVOYANT_API_KEY` to update the list of names. The Geovoyant app separately tests live tool selection against synthetic observations.
 
 ## License
 
