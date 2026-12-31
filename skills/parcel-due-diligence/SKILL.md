@@ -18,9 +18,9 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 ## Workflow
 
 1. `get_parcel` — Start from a confirmed ID, resolved with `lookup_parcels` if needed. Request the `zoning`, `tenancy` and `affordable` parts. Record county, parcel number, use, `assessed_value` with its year, and both `reported_area` and `calculated_area`. Flag the parcel when those two areas differ by more than 5% (a default; state it).
-2. `get_parcel_permits` — Read `meta.source_coverage` and `matching_complete` before the rows. An empty list means "no permits on record" only when an office covers the parcel and matching is complete. Separate filed, issued and finaled dates; an issued permit without a final date is an open question. Use `count_only=true` before asking for history.
+2. `get_parcel_permits` — Read `meta.source_coverage` and `matching_complete` before the rows. Current permits are those issued in the last 12 months. An empty list means "none issued in that period" only when an office covers the parcel and matching is complete. Separate filed, issued and finaled dates; an issued permit without a final date is an open question. Use `count_only=true` before asking for history.
 3. `lookup_flood_wetland` — Check the same parcel and keep the polygon shares with their map date.
-4. `profile_location` — Paid. Send the parcel `geometry` with the `land_development` bundle, plus `environmental_due_diligence` when contamination matters. Done when every requested attribute is recorded as `ok`, `absent` or `unavailable`.
+4. `profile_location` — Paid. Send the parcel `geometry` with the `land_development` bundle, plus `environmental_due_diligence` when contamination matters and the `ssurgo_soils` attribute for soils. Done when every requested attribute is recorded as `ok`, `absent` or `unavailable`.
 
 Add `find_sales` on Pro when the parcel is in New York City, Cook County, Illinois, or Connecticut. Elsewhere, recorded sales are not covered here.
 

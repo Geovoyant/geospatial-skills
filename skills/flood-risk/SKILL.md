@@ -32,7 +32,7 @@ For several sites, finish step 1 for all of them before paying for step 2 on any
 | --- | --- | --- |
 | A or V zones, `in_sfha` true | Special Flood Hazard Area, 1% annual chance flood | Inside the mapped floodplain, with the share |
 | V zones, `coastal_high_hazard` true | The same, with damaging waves | Name this separately from A zones |
-| `FLOODWAY` in `zone_subtype` | Channel kept clear to carry the base flood | Development must show no rise in flood levels ([44 CFR 60.3(d)(3)](https://www.law.cornell.edu/cfr/text/44/60.3)) |
+| `FLOODWAY` in `zone_subtype` | Channel and adjacent land reserved to carry the base flood | Development must show no rise in flood levels ([44 CFR 60.3(d)(3)](https://www.law.cornell.edu/cfr/text/44/60.3)) |
 | X, 0.2% annual chance subtype | Moderate hazard, often called the 500-year floodplain | Outside the SFHA, with moderate mapped hazard |
 | X, reduced risk due to levee | Dry only while the levee performs | Outside the SFHA because of a levee |
 | X, minimal hazard | Outside both mapped floodplains | Outside the mapped floodplain |

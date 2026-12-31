@@ -18,14 +18,16 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Workflow
 
-1. `screen_sites` — Use `project_type=solar_bess` with `count_only=true` first; it is free. Defaults require 55 upland acres, at most 15% floodplain and 15% wetland, mean slope up to 10%, and a 69 kV or higher substation within 10 km. Set `min_solar_mwac` from the user's target. Get approval before the ranked run. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
+1. `screen_sites` — Use `project_type=solar_bess` with `count_only=true` first; it is free. Defaults require 55 upland acres, at most 15% floodplain and 15% wetland, mean slope up to 10%, and a 69 kV or higher substation within 10 km. They also exclude V zones, protected areas and landlocked parcels. Set `min_solar_mwac` from the user's target. An override keeps a preference a preference; add `hard: true` to make it exclude parcels. Get approval for the ranked run, which is paid and may need Pro. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
 2. `lookup_dataset_layers` — Free. Check `solar-siting-rules` at each finalist for published setback, acreage or permit rules, and `energy-community-coal-closures` with `energy-community-statistical-areas` when tax credits matter.
-3. `query_hosting_capacity` — Free. Set `direction=generation`; the default is load. Record the feeder, MW, edition date and distance. Expect `not_covered` in most places; it means the utility's map is not loaded here.
+3. `query_hosting_capacity` — Free. Set `direction=generation`; the default is load. Record the feeder, MW, edition date and distance. No utility map is loaded yet, so expect `not_covered` or `withheld` and pass on `utility_followup_question`.
 4. `profile_location` — Paid. Send the parcel `geometry` with the `solar_siting` bundle for slope, sunlight, constraints, lines and queue. Request `ssurgo_soils` as an attribute when farmland class matters.
+
+A count or screen must stay within both 25 km² and 5,000 candidate parcels. For more, split the area or, with approval, use `start_job` with `kind=site_screen`, which needs an organization and allows up to 2,500 km² and 250,000 parcels.
 
 ## Estimate capacity
 
-- Start from `upland_area` or `developable_area_proxy`. Both already remove mapped flood and wetland, so subtract those only once.
+- Start from `upland_area` or `developable_area_proxy`. Both already remove mapped flood and wetland, and the second also removes protected land, so subtract those only once.
 - `solar_estimated_mwac` applies 7.5 acres per MWac to the largest contiguous upland area. It ignores slope, so lower it on uneven ground.
 - As a cross-check, the [Berkeley Lab study of plants built through 2019](https://www.energy.gov/sites/default/files/2022-01/lbnl_ieee-land-requirements-for-utility-scale-pv.pdf) found medians of 0.18 MWac per acre for tracking (about 5.6 acres per MWac) and 0.28 for fixed-tilt (about 3.6). Those count the array area, so setbacks, roads and buffers need more land.
 - Report a range and state which density each end uses.
@@ -36,7 +38,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 - Sunlight above 4.5 kWh/m²/day favors utility-scale projects. Shading is not included.
 - Distance to a line or substation says nothing about available capacity. Queue MW are requests, and most are never built.
 - Local rules can be missing or replaced. Read the ordinance before relying on one.
-- Tax credits: sections [45Y](https://www.law.cornell.edu/uscode/text/26/45Y) and [48E](https://www.law.cornell.edu/uscode/text/26/48E) restrict wind and solar facilities placed in service after 2027. Settle the base credit with tax counsel before counting an energy community bonus. Storage has different terms.
+- Tax credits: wind and solar facilities placed in service after 2027 get no [45Y](https://www.law.cornell.edu/uscode/text/26/45Y) or [48E](https://www.law.cornell.edu/uscode/text/26/48E) credit unless construction began by July 4, 2026. Settle the base credit with tax counsel before counting an energy community bonus. Storage has different terms.
 
 ## Stop and say so
 

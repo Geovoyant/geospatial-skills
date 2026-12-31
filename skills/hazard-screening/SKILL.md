@@ -17,7 +17,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 
 ## Workflow
 
-1. `lookup_flood_wetland` — Free. Get the flood zone and parcel share for each site first; flood is the only peril here measured against the parcel outline by default.
+1. `lookup_flood_wetland` — Free. Get the flood zone and parcel share for each site first.
 2. `lookup_dataset_layers` — Free. Check `national-risk-index`, `earthquake-shaking`, `landslide-areas`, `leveed-areas`, `drought-conditions` and, where published, `hurricane-evacuation-zones` and `tsunami-zones`.
 3. `profile_location` — Paid. Use the `insurance_underwriting` and `hazards` bundles. Send `geometry` when available. Up to 50 sites fit in one request; quote the cost first.
 
@@ -27,7 +27,8 @@ Run the same steps for every site before comparing any of them.
 
 | Peril | Evidence | Area it describes | Limit |
 | --- | --- | --- | --- |
-| Flood | FEMA zone, `storm_surge_depth` | Parcel or point | Heavy-rain flooding is not mapped |
+| Flood | FEMA zone | Parcel or point | Heavy-rain flooding is not mapped |
+| Surge | `storm_surge_depth` | Point | Near-worst case by hurricane category; not a parcel estimate |
 | Wildfire | `wildfire_likelihood`, `calfire_fhsz_class` in California | 30 m grid; state zone | National model uses 2020 vegetation; ignores roof and defensible space |
 | Earthquake | `seismic_design_asce7_22`, `nearest_quaternary_fault_distance` | Point | Site class and structure type change the result |
 | Landslide | `landslide_susceptibility` | About 1 km | Regional; needs a slope study |
@@ -35,13 +36,14 @@ Run the same steps for every site before comparing any of them.
 | All | `national_risk_index_rating` | Census tract | Includes social vulnerability and value at risk |
 
 - The National Risk Index is relative to other US places. A low rating is not low risk to one building, and a tract rating is the same for every parcel in it.
+- For `absent`, read the reason. It can mean none was found in range, such as no fault within 25 km, or that the area is not covered.
 - Storm counts are history, not probability. Winter storms, heat and drought recorded by zone are left out.
 - `openfema_underwriting_loss_history` is a county record. It is not the property's claims history.
 - `nearest_nid_dam_hazard_potential` rates the consequence of failure, not the dam's condition.
 
 ## Stop and say so
 
-- A peril returned `absent` or `unavailable` for one site: mark it "not checked" and leave that site out of that peril's comparison.
+- A peril has no coverage or is `unavailable` for one site: mark it "not checked" and leave that site out of that peril's comparison.
 - Asked for a premium or probable loss: that needs a catastrophe model and building details. List the inputs an insurer will ask for.
 
 ## Result

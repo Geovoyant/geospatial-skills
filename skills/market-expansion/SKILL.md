@@ -5,7 +5,7 @@ description: Compares US trade areas for a new store, clinic, branch or office u
 
 # Market expansion
 
-Compare every location with the same travel rule, geography and data period. Demographic reports measure a Census tract, county or place, so keep them apart from the drive-time area on the map.
+Compare every location with the same travel rule, geography and data period. Demographic reports measure a Census tract or county, so keep them apart from the drive-time area on the map.
 
 Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `tools/list`. For a tool that is not listed, pass its exact name as `q` to `search_tools`, read its inputs, plan and cost, then run it through `read_tool` with `tool` and `arguments`. For REST, follow the [OpenAPI contract](https://api.geovoyant.com/v1/openapi.json), where `x-tool` gives the tool name for most operations. Pass `units=imperial` for acres, feet and miles; the default is metric. Get approval before any call that spends credits or starts a job. Send requests one at a time. On `429` or `503`, wait for `Retry-After`, or 5 seconds without one, and stop after three tries.
 

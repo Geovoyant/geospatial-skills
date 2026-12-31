@@ -19,7 +19,7 @@ Connect to [Geovoyant MCP](https://mcp.geovoyant.com/mcp) with OAuth and call `t
 1. `get_parcel` — Request the `zoning` part. Record each base district and overlay with its share, publisher link and date. Two or more base districts mean split zoning, and each part follows its own rules.
 2. `lookup_height_limits` — Free. Covers Honolulu, Portland, San Francisco and Seattle; elsewhere, take height from the district rules. Read `coverage` first. `stated` gives a number, `set_by_other_rule` and `base_zone_governs` point elsewhere, and `not_stated` leaves height open. Taller limits under `ways_to_build_more` carry conditions.
 3. `lookup_dataset_layers` — Free. Check `special-use-districts`, `historic-districts`, `historic-landmarks` and `local-flood-zones` at the parcel. These are municipal layers with limited coverage.
-4. `profile_location` — Paid. Send the parcel `geometry` with `zoning_district_rules` and `mapped_zoning`, and the `buildability` bundle when slope, flood or easements could shrink the envelope.
+4. `profile_location` — Paid. Send the parcel `geometry` with `zoning_district_rules` and `mapped_zoning`, and the `buildability` bundle when slope, flood or conservation easements could shrink the envelope.
 5. `lookup_flood_wetland` — Free. Take the constrained share from the parcel result.
 
 ## Work out the envelope
@@ -28,7 +28,7 @@ Compute each limit that has a cited rule, then take the smallest:
 
 1. Floor area ratio: lot area × FAR.
 2. Coverage and height: lot area × maximum coverage × stories that fit the height limit.
-3. Density: lot area ÷ minimum area per unit, or acres × units per acre. Round down.
+3. Density: lot area ÷ minimum area per unit, or acres × units per acre. Round as the code directs.
 4. Setbacks and constraints: the buildable footprint left on the lot.
 5. Parking: spaces required, and the land or structure they take.
 

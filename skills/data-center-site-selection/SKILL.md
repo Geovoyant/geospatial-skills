@@ -23,17 +23,17 @@ No Geovoyant tool takes the load as an input. Compare it with the evidence yours
 
 ## Workflow
 
-1. `screen_sites` — Use `project_type=data_center` with `count_only=true`, which is free, and read `total`, `eliminated_summary`, `missing_criteria` and `quoted_credits`. Defaults require 25 upland acres, at most 5% floodplain and 10% wetland, mean slope up to 5%, and a substation of at least 115 kV within 8 km. Override what the user specified. Get approval, then run it with a small `limit`. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
+1. `screen_sites` — Use `project_type=data_center` with `count_only=true`, which is free, and read `total`, `eliminated_summary`, `missing_criteria` and `quoted_credits`. Defaults require 25 upland acres, at most 5% floodplain and 10% wetland, mean slope up to 5%, and a substation of at least 115 kV within 8 km. They also exclude V zones, protected areas, landlocked parcels and land under CFIUS Part 1 review. Override what the user specified. An override keeps a preference a preference; add `hard: true` to make it exclude parcels. Get approval for the ranked run, which is paid and may need Pro, and use a small `limit`. Set `buildability_top_n=0` unless the user approves it; on paid plans the default studies the top 10 parcels, each charged separately.
 2. `get_large_load_context` — Paid. Send each finalist's `lat` and `lon`, one call per site. Record the grid region, the queue `status`, its edition date, and any moratorium, zoning restriction or tariff change nearby with its status and effective date.
-3. `query_hosting_capacity` — Free. Keep the default `direction=load`. No utility map may be loaded for the area; then the answer is `not_covered`. Pass on the returned `utility_followup_question`.
+3. `query_hosting_capacity` — Free. Keep the default `direction=load`. No utility map is loaded yet, so expect `not_covered` or `withheld`. Pass on the returned `utility_followup_question`.
 4. `profile_location` — Paid. Send finalist `geometry` with the `data_center_siting` bundle, adding `utilities` when water or sewer is decisive.
 5. `lookup_flood_wetland` — Free. Confirm the parcel-wide shares and map dates for each finalist.
 
-A synchronous screen covers up to 25 km² or 5,000 candidate parcels. For more, split the area or, with approval, use `start_job` with `kind=site_screen`, which needs an organization.
+A count or screen must stay within both 25 km² and 5,000 candidate parcels. For more, split the area or, with approval, use `start_job` with `kind=site_screen`, which needs an organization and allows up to 2,500 km² and 250,000 parcels.
 
 ## Apply the gates in order
 
-1. **Land.** Upland acreage in one piece. Use `min_largest_upland_area`, because total upland can be split by a stream.
+1. **Land.** Upland acreage in one piece. Set `min_largest_upland_area` with `hard: true`, because total upland can be split by a stream.
 2. **Policy.** An enacted moratorium or zoning restriction that covers the parcel removes it, unless the user wants to track its expiry. A proposed one is a risk to state.
 3. **Power.** Record substation distance and voltage, transmission distance and voltage, utility, grid region and queue. Mark every site "capacity unconfirmed" until the utility answers in writing.
 4. **Hazards, water and air.** Report flood, seismic, wildfire, water stress and air-quality nonattainment. Nonattainment affects permits for backup generators.
